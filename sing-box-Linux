@@ -5,17 +5,17 @@
       {"tag": "local", "type": "local", "prefer_go": true},
       {"tag": "ali", "type": "https", "server": "223.5.5.5"},
       {"tag": "tx", "type": "https", "server": "doh.pub", "domain_resolver": "hosts"},
-      {"tag": "google", "type": "https", "server": "8.8.8.8", "detour": "♻️节点选择"},
+      {"tag": "google", "type": "https", "server": "1.1.1.1", "detour": "♻️节点选择"},
       {"tag": "fake-ip-dns-server", "type": "fakeip", "inet4_range": "198.19.0.0/16"},
       {"type": "hosts", "tag": "hosts", "predefined": {"doh.pub": ["1.12.12.21", "120.53.53.53"]}}
     ],
     "rules": [
-      {"rule_set": ["adblock", "Privacy隐私保护","geosite-Block"],"action": "reject"},
+      {"rule_set": ["Privacy隐私保护","geosite-Block"],"action": "reject"},
       {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
       {"clash_mode": "Direct", "server": "ali"},
       {"clash_mode": "Global", "server": "fake-ip-dns-server"},
-      {"rule_set": ["fakeipfilter-cn", "geosite-cn", "geosite-microsoft@cn", "geosite-privat", "apple", "games-cn", "Samsung"], "server": "ali"},
-      {"rule_set": ["fakeipfilter-!cn", "geosite-Apple-!cn"],"server": "google"},
+      {"rule_set": ["fakeipfilter-cn", "geosite-cn", "geosite-privat", "apple-cn", "games-cn"], "server": "ali"},
+      {"rule_set": "fakeipfilter-!cn","server": "google"},
       {"type": "logical", "mode": "and", "rules": [{"query_type": ["A", "AAAA"]}, {"rule_set": "geosite-geolocation-!cn", "invert": true}], "action": "evaluate", "server": "google", "client_subnet": "223.5.5.0/24","timeout": "2s"},
       {"match_response": true, "rule_set": "geoip-cn", "server": "ali"},
       {"query_type": ["A", "AAAA"], "server": "fake-ip-dns-server", "rewrite_ttl": 1}
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "tag": "🔍Google",
+      "tag": "🟢Google",
       "type": "selector",
       "outbounds": [
         "🇭🇰香港自动",
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "tag": "Microsoft",
+      "tag": "🌐Microsoft",
       "type": "selector",
       "outbounds": [
         "🇭🇰香港自动",
@@ -334,11 +334,11 @@
       "outbounds": [
         "♻️节点选择",
         "🎵Spotify",
-        "🔍Google",
+        "🟢Google",
         "🎬YouTube",
         "✈️Telegram",
         "🤖️Github",
-        "Microsoft",
+        "🌐Microsoft",
         "📲Twitter",
         "🎬Instagram",
         "📲Facebook",
@@ -384,7 +384,6 @@
       },
       {
         "rule_set": [
-          "adblock",
           "Privacy隐私保护",
           "geosite-Block"
         ],
@@ -393,6 +392,28 @@
       {
         "inbound": "dns-in",
         "action": "hijack-dns"
+      },
+      {
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "domain_suffix": "push.Apple.com"
+          },
+          {
+            "rule_set": "telegram"
+          }
+        ],
+        "invert": true,
+        "action": "sniff",
+        "sniffer": [
+          "http",
+          "tls",
+          "stun",
+          "quic",
+          "dns"
+        ],
+        "timeout": "100ms"
       },
       {
         "type": "logical",
@@ -423,28 +444,6 @@
           }
         ],
         "outbound": "🇨🇳直连"
-      },
-      {
-        "type": "logical",
-        "mode": "or",
-        "rules": [
-          {
-            "domain_suffix": "push.Apple.com"
-          },
-          {
-            "rule_set": "telegram"
-          }
-        ],
-        "invert": true,
-        "action": "sniff",
-        "sniffer": [
-          "http",
-          "tls",
-          "stun",
-          "quic",
-          "dns"
-        ],
-        "timeout": "100ms"
       },
       {
         "ip_is_private": true,
@@ -492,16 +491,24 @@
         "outbound": "👽AI"
       },
       {
-        "rule_set": "geosite-Apple-!cn",
-        "outbound": "♻️节点选择"
+        "rule_set": "apple-cn",
+        "outbound": "🇨🇳直连"
       },
       {
-        "rule_set": "apple",
+        "rule_set": "geosite-Apple-!cn",
         "outbound": "🍏Apple"
       },
       {
         "rule_set": "games-cn",
         "outbound": "🇨🇳直连"
+      },
+      {
+        "rule_set": "crypto",
+        "outbound": "💰Wallet"
+      },
+      {
+        "rule_set": "paypal",
+        "outbound": "💰Wallet"
       },
       {
         "rule_set": "telegram",
@@ -521,11 +528,11 @@
       },
       {
         "rule_set": "microsoft",
-        "outbound": "Microsoft"
+        "outbound": "🌐Microsoft"
       },
       {
-        "rule_set": "geosite-microsoft@cn",
-        "outbound": "🇨🇳直连"
+        "rule_set": "geosite-microsoft-!cn",
+        "outbound": "🌐Microsoft"
       },
       {
         "rule_set": "whatsapp",
@@ -540,10 +547,6 @@
         "outbound": "🎬Instagram"
       },
       {
-        "rule_set": "facebook",
-        "outbound": "📲Facebook"
-      },
-      {
         "rule_set": "Samsung",
         "outbound": "📱Samsung"
       },
@@ -553,7 +556,11 @@
       },
       {
         "rule_set": "google",
-        "outbound": "🔍Google"
+        "outbound": "🟢Google"
+      },
+      {
+        "rule_set": "facebook",
+        "outbound": "📲Facebook"
       },
       {
         "rule_set": "tiktok",
@@ -564,24 +571,12 @@
         "outbound": "🎬Netflix"
       },
       {
-        "rule_set": "crypto",
-        "outbound": "💰Wallet"
-      },
-      {
-        "rule_set": "paypal",
-        "outbound": "💰Wallet"
-      },
-      {
         "rule_set": "geosite-geolocation-!cn",
-        "outbound": "♻️节点选择"
+        "outbound": "⚙️ 自动策略"
       },
       {
         "action": "resolve"
-      },
-      {
-        "rule_set": "global分流",
-        "outbound": "♻️节点选择"
-      },
+      },     
       {
         "rule_set": "geoip-cn",
         "outbound": "🇨🇳直连"
@@ -589,17 +584,10 @@
     ],
     "rule_set": [
       {
-        "tag": "adblock",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/REIJI007/AdBlock_Rule_For_Sing-box@main/adblock_reject.srs",
-        "update_interval": "12h"
-      },
-      {
         "tag": "ai",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/ai.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/ai.srs"
       },
       {
         "tag": "whatsapp",
@@ -610,62 +598,56 @@
       {
         "tag": "Samsung",
         "type": "remote",
-        "format": "source",
-        "url": "https://magicrule.pages.dev/data/_shared/artifacts/Samsung_source_daeeafa85338e241.json"
+        "format": "binary",
+        "url": "https://magicrule.pages.dev/data/_shared/artifacts/Samsung_source-srs_8da1f82e266ce02c.srs"
       },
       {
         "tag": "telegram",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/telegram.srs"
-      },
-      {
-        "tag": "global分流",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/gfw.srs"
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/telegram.srs"
       },
       {
         "tag": "googlefcm",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/googlefcm.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/googlefcm.srs"
       },
       {
         "tag": "spotify",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/spotify.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/spotify.srs"
       },
       {
         "tag": "Privacy隐私保护",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/httpdns.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/httpdns.srs"
       },
       {
         "tag": "fakeipfilter-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/cn.srs"
+        "url": "https://magicrule.pages.dev/data/_shared/artifacts/China_source-srs_77939d32c7747736.srs"
       },
       {
         "tag": "fakeipfilter-!cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/fake-ip-filter.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/fake-ip-filter.srs"
       },
       {
         "tag": "youtube",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/youtube.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/youtube.srs"
       },
       {
         "tag": "google",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/google.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/google.srs"
       },
       {
         "tag": "github",
@@ -677,73 +659,73 @@
         "tag": "microsoft",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/microsoft.srs"
+        "url": "https://magicrule.pages.dev/data/_shared/artifacts/Microsoft_source-srs_8f11490687e99fbe.srs"
       },
       {
-        "tag": "geosite-microsoft@cn",
+        "tag": "geosite-microsoft-!cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/microsoft-cn.srs"
+        "url": "https://magicrule.pages.dev/data/_shared/artifacts/MicrosoftProxy_source-srs_177591104722d08a.srs"
       },
       {
         "tag": "geosite-Apple-!cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/apple-proxy.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/apple-proxy.srs"
       },
       {
-        "tag": "apple",
+        "tag": "apple-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/apple.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/apple-cn.srs"
       },
       {
         "tag": "tiktok",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/tiktok.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/tiktok.srs"
       },
       {
         "tag": "netflix",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/netflix.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/netflix.srs"
       },
       {
         "tag": "paypal",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/paypal.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/paypal.srs"
       },
       {
         "tag": "crypto",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/crypto.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/crypto.srs"
       },
       {
         "tag": "games-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/games-cn.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/games-cn.srs"
       },
       {
         "tag": "games",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/games.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/games.srs"
       },
       {
         "tag": "geosite-geolocation-!cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/proxy.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/proxy.srs"
       },
       {
         "tag": "geosite-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/cn.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/2dust/sing-box-rules/raw/rule-set-geosite/geosite-cn.srs"
       },
       {
         "tag": "twitter",
@@ -767,19 +749,19 @@
         "tag": "geosite-privat",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/private.srs"
+        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/private.srs"
       },
       {
         "tag": "geosite-Block",
         "type": "remote",
         "format": "source",
-        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/m999888/Sing-box/refs/heads/main/name/block.json"
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/m999888/Sing-box/refs/heads/main/name/block.json"
       },
       {
         "tag": "geoip-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
       }
     ],
     "final": "🐟 漏网之鱼",
@@ -841,7 +823,7 @@
       "dashboard": {
         "enabled": true,
         "path": "dashboard",
-        "download_url": "https://gh-proxy.com/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip"
+        "download_url": "https://v4.gh-proxy.org/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip"
       }
     }
   ],
@@ -854,7 +836,7 @@
     "clash_api": {
       "external_controller": "0.0.0.0:9095",
       "external_ui": "ui",
-      "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+      "external_ui_download_url": "https://v4.gh-proxy.org/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
       "secret": "passwd",
       "default_mode": "Rule"
     }
