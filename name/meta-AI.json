@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "imagine.meta.com",
+        "ai.meta.com"
+      ],
+      "domain_suffix": [
+        "meta.ai",
+        "metaaiusercontent.com",
+        "metaaivm.com",
+        "muse.ai",
+        "llama.com"
+      ]
+    }
+  ]
+}
