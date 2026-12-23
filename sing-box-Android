@@ -525,8 +525,8 @@
       {
         "tag": "geosite-Apple-!cn",
         "type": "remote",
-        "format": "binary",
-        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/apple-proxy.srs"
+        "format": "source",
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/m999888/Sing-box/refs/heads/main/name/TestFlight.json"
       },
       {
         "tag": "googlefcm",
