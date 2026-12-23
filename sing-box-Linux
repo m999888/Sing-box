@@ -6,14 +6,15 @@
       {"tag": "ali", "type": "https", "server": "223.5.5.5"},
       {"tag": "tx", "type": "https", "server": "doh.pub", "domain_resolver": "hosts"},
       {"tag": "google", "type": "https", "server": "1.1.1.1", "detour": "♻️节点选择"},
-      {"tag": "fake-ip", "type": "fakeip", "inet4_range": "198.19.0.0/16"},
+      {"tag": "proxy-node-dns", "type": "https", "server": "1.1.1.1", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "cloudflare-dns.com"}},
+      {"tag": "fakeip", "type": "fakeip", "inet4_range": "198.19.0.0/16"},
       {"type": "hosts", "tag": "hosts", "predefined": {"doh.pub": ["1.12.12.21", "120.53.53.53"]}}
     ],
     "rules": [
       {"rule_set": ["Privacy隐私保护","geosite-Block", "adrules"],"action": "reject"},
       {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
       {"clash_mode": "Direct", "server": "ali"},
-      {"clash_mode": "Global", "server": "fake-ip"},
+      {"clash_mode": "Global", "server": "fakeip"},
       {"rule_set": ["apple-Siri-Direct", "fake-ip-filter", "cn", "geosite-cn", "geosite-private", "apple-cn", "games-cn"], "server": "ali"},
       {"type": "logical", "mode": "and", "rules": [{"query_type": ["A", "AAAA"]}, {"rule_set": "geosite-geolocation-!cn", "invert": true}], "action": "evaluate", "server": "google", "client_subnet": "223.5.5.0/24","timeout": "2s"},
       {"match_response": true, "rule_set": "geoip-cn", "server": "ali"},
@@ -524,8 +525,8 @@
       {
         "tag": "geosite-Apple-!cn",
         "type": "remote",
-        "format": "binary",
-        "url": "https://v4.gh-proxy.org/https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/apple-proxy.srs"
+        "format": "source",
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/m999888/Sing-box/refs/heads/main/name/TestFlight.json"
       },
       {
         "tag": "googlefcm",
