@@ -9,7 +9,15 @@
     },
     {
       "domain_keyword": [
-        "testflight"
+        "testflight",
+        "stun",
+        "webrtc"
+      ]
+    },
+    {
+      "port": [
+        3478,
+        19302
       ]
     }
   ]
