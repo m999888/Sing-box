@@ -6,13 +6,27 @@
         "imagine.meta.com",
         "ai.meta.com",
         "graph.facebook.com"
-      ],
+      ]
+    },
+    {
       "domain_suffix": [
         "meta.ai",
         "metaaiusercontent.com",
         "metaaivm.com",
         "muse.ai",
         "llama.com"
+      ]
+    },
+    {
+      "domain_keyword": [
+        "stun",
+        "webrtc"
+      ]
+    },
+    {
+      "port": [
+        3478,
+        19302
       ]
     }
   ]
