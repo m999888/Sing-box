@@ -1,0 +1,38 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain": [
+        "smax.samsungapps.com",
+        "img.samsungapps.com",
+        "cflare-dn.gw.samsungapps.com",
+        "us-odc.samsungapps.com",
+        "hub-odc.samsungapps.com",
+        "sspapi-prd.samsungrs.com",
+        "sdk.pushmessage.samsung.com",
+        "gmp.samsungapps.com",
+        "gtg.samsungapps.com",
+        "ureca.samsungapps.com",
+        "ureca-public.ureca-lab.com",
+        "ureca-evo.ureca-lab.com",
+        "mobile-data.onetrust.io",
+        "firebaseinstallations.googleapis.com"
+      ],
+      "domain_suffix": [
+        "anrdoezrs.net",
+        "galaxyappstore.com",
+        "galaxymobile.jp",
+        "game-platform.net",
+        "knoxemm.com",
+        "samsung.com",
+        "samsungapps.com",
+        "samsungcloud.com",
+        "samsungdm.com",
+        "samsungeshop.com.cn",
+        "samsunggalaxyfriends.com",
+        "samsungknox.com",
+        "samsungqbe.com"
+      ]
+    }
+  ]
+}
