@@ -11,7 +11,7 @@
       {"type": "hosts", "tag": "hosts", "predefined": {"doh.pub": ["1.12.12.21", "120.53.53.53"]}}
     ],
     "rules": [
-      {"rule_set": ["Privacy隐私保护","geosite-Block", "adrules"],"action": "reject"},
+      {"rule_set": ["Adblock4limbo", "Privacy隐私保护","geosite-Block", "adrules"],"action": "reject"},
       {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
       {"clash_mode": "Direct", "server": "ali"},
       {"clash_mode": "Global", "server": "fakeip"},
@@ -133,6 +133,7 @@
         "🇯🇵日本自动",
         "🇹🇼台湾自动",
         "🇺🇸美国自动",
+        "👽AI节点",
         "⚙️ 自动策略"
       ]
     },
@@ -198,6 +199,7 @@
         "🇯🇵日本自动",
         "🇹🇼台湾自动",
         "🇺🇸美国自动",
+        "👽AI节点",
         "⚙️ 自动策略"
       ]
     },
@@ -221,6 +223,7 @@
         "🇯🇵日本自动",
         "🇹🇼台湾自动",
         "🇺🇸美国自动",
+        "👽AI节点",
         "⚙️ 自动策略"
       ]
     },
@@ -268,7 +271,7 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "5m",
+      "interval": "30m",
       "tolerance": 10
     },
     {
@@ -276,7 +279,7 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "5m",
+      "interval": "30m",
       "tolerance": 10
     },
     {
@@ -284,7 +287,7 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "5m",
+      "interval": "30m",
       "tolerance": 10
     },
     {
@@ -292,7 +295,7 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "5m",
+      "interval": "30m",
       "tolerance": 10
     },
     {
@@ -300,7 +303,7 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "5m",
+      "interval": "30m",
       "tolerance": 10
     },
     {
@@ -308,7 +311,7 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "5m",
+      "interval": "30m",
       "tolerance": 10
     },
     {
@@ -321,7 +324,7 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "5m",
+      "interval": "30m",
       "tolerance": 10
     },
     {
@@ -383,11 +386,11 @@
       {"network": "icmp", "outbound": "🇨🇳直连"},
       {"clash_mode": "Direct", "outbound": "🇨🇳直连"},
       {"clash_mode": "Global", "outbound": "GLOBAL"},
-      {"rule_set": ["Privacy隐私保护", "geosite-Block", "adrules"], "action": "reject"},
+      {"rule_set": ["Adblock4limbo", "Privacy隐私保护", "geosite-Block", "adrules"], "action": "reject"},
       {"rule_set": "geosite-private", "outbound": "🇨🇳直连"},
       {"domain": ["lens.l.google.com"], "outbound": "🇺🇸美国自动"},
       {"rule_set": "apple-Siri-Direct", "outbound": "🇨🇳直连"},
-      {"rule_set":["apple-PCC", "apple-AI-Ext", "ai"], "outbound": "👽AI"},
+      {"rule_set":["apple-PCC", "apple-AI-Ext", "meta-AI", "ai"], "outbound": "👽AI"},
       {"rule_set": "geosite-Apple-!cn", "outbound": "🍏Apple"},
       {"rule_set": "apple-cn", "outbound": "🇨🇳直连"},
       {"rule_set":["crypto", "paypal"], "outbound": "💰Wallet"},
@@ -558,6 +561,13 @@
         "format": "binary",
         "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft.srs"
       },
+
+      {
+        "tag": "meta-AI",
+        "type": "remote",
+        "format": "source",
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/m999888/Sing-box/refs/heads/main/name/meta-AI.json"
+      },
       {
         "tag": "netflix",
         "type": "remote",
@@ -585,8 +595,14 @@
       {
         "tag": "Samsung",
         "type": "remote",
-        "format": "binary",
-        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/samsung.srs"
+        "format": "source",
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/m999888/Sing-box/refs/heads/main/name/samsungapps.json"
+      },
+      {
+        "tag": "Adblock4limbo",
+        "type": "remote",
+        "format": "source",
+        "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/m999888/Sing-box/refs/heads/main/name/Adblock4limbo_sing_box.json"
       },
       {
         "tag": "telegram",
